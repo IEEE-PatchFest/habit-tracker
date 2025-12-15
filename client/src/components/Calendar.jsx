@@ -4,9 +4,9 @@ function Calendar({habits}) {
 
   const [currentDate, setCurrentDate] = useState(new Date());
   const year = currentDate.getFullYear();
-  const month = currentDate.getMonth(); // 0 - Jan
+  const month = currentDate.getMonth();
   const lastDay = new Date(year, month + 1, 0).getDate();
-  const firstDayOfWeek = new Date(year, month, 1).getDay(); // 0 - sunday
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
 
   const daysInMonth = Array.from({length: lastDay}, (_, i) => i + 1);
 
@@ -18,14 +18,14 @@ function Calendar({habits}) {
   }
 
   const nextMonth = () => {
-    setCurrentDate(new Date(year, month + 1, 1)); // error handling
+    setCurrentDate(new Date(year, month + 1, 1));
   }
 
 
 
   return (
     <div className="bg-slate-900 text-slate-100 rounded-2xl p-3 sm:p-5 shadow-xl h-full flex flex-col min-h-0">
-      {/* Header with navigation + month name */}
+      
       <div className="flex items-center justify-between mb-3 sm:mb-4">
         <button 
         className="p-1.5 sm:p-2 rounded-full hover:bg-slate-800 transition"
@@ -61,7 +61,7 @@ function Calendar({habits}) {
         </button>
       </div>
 
-      {/* Weekday headers */}
+      
       <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs sm:text-sm mb-2 sm:mb-3">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
           <div key={day} className="text-slate-400 font-medium">
@@ -70,7 +70,7 @@ function Calendar({habits}) {
         ))}
       </div>
 
-      {/* Calendar grid */}
+      
       <div className="grid grid-cols-7 gap-1 sm:gap-3 text-center text-xs sm:text-sm flex-1 min-h-0 overflow-visible custom-scrollbar">
         {days.map((day, index) => {
           if (!day) return <div key={index} className="aspect-square" />;

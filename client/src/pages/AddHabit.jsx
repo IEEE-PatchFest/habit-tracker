@@ -14,11 +14,9 @@ export default function AddHabit() {
   const [selectedDays, setSelectedDays] = useState([]);
   const navigate = useNavigate();
 
-  // Get days in a month
   const getDaysInMonth = (year, month) => new Date(year, month + 1, 0).getDate();
   const [selectedYear, selectedMonth] = startDate.split("-").map(Number);
-
-  // --- Helpers ---
+  
   const toLocalDate = (yyyyMmDd) => {
     const [y, m, d] = yyyyMmDd.split("-").map(Number);
     return new Date(y, m - 1, d);
@@ -32,7 +30,7 @@ export default function AddHabit() {
   const daysBetween = (a, b) =>
     Math.round((atMidnight(a) - atMidnight(b)) / 86400000);
 
-  // --- Use local-parsed start & today ---
+  
   const start = toLocalDate(startDate);
   const today = new Date();
 
@@ -66,7 +64,6 @@ export default function AddHabit() {
     }
   );
 
-  // Class handler for dynamic heatmap
   const getDayClass = (day) => {
     if (day.isBeforeStart) {
       return "bg-transparent border-gray-600";
@@ -91,14 +88,12 @@ export default function AddHabit() {
     return "bg-transparent border-gray-600";
   };
 
-  // Get month name for display
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
   ];
   const monthName = monthNames[selectedMonth - 1];
 
-  // Handle habit addition animation and navigation
 const handleAddHabit = () => {
   if (!habitName.trim()) {
     toast.error("Please enter a habit name!");
@@ -106,7 +101,7 @@ const handleAddHabit = () => {
   }
 
   const newHabit = {
-    id: Date.now(), // unique id
+    id: Date.now(),
     title: habitName,
     highestStreak: 0,
     currentStreak: 0,
@@ -122,7 +117,6 @@ const handleAddHabit = () => {
     lastCompleted: null,
   };
 
-  // assuming you're passing setHabits as a prop
   setHabits((prev) => [...prev, newHabit]);
 
   toast.success("Habit saved successfully!", {
@@ -138,7 +132,6 @@ const handleAddHabit = () => {
 };
 
 
-  // Handle day selection for Weekly and Custom frequency
   const handleDayToggle = (day) => {
     if (frequency === "Weekly") {
       setSelectedDays([day]);
@@ -155,7 +148,7 @@ const handleAddHabit = () => {
         <h1 className="text-5xl sm:text-5xl font-extrabold text-sky-300 mb-6 text-center tracking-tight">Add New Habit</h1>
 
         <div className="flex flex-col sm:flex-row gap-10">
-          {/* Left side form */}
+          
           <div className="w-full sm:w-1/2 space-y-6">
             <div>
               <label className="block text-lg sm:text-xl font-semibold text-sky-200 mb-2 text-left tracking-wide">Habit Name</label>
@@ -211,7 +204,7 @@ const handleAddHabit = () => {
             )}
           </div>
 
-          {/* Right side heatmap */}
+          
           <div className="w-full sm:w-1/2 space-y-4">
             <h2 className="text-3xl sm:text-3xl font-extrabold text-sky-300 mb-6 text-center tracking-tight">Your Journey</h2>
             <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-sm sm:text-base">
@@ -232,7 +225,7 @@ const handleAddHabit = () => {
           </div>
         </div>
 
-        {/* Buttons */}
+        
         <div className="mt-10 flex justify-center gap-6">
           <Link to="/">
             <button className="px-6 py-2.5 rounded-xl bg-gray-600 text-white text-base sm:text-lg font-semibold hover:bg-gray-700 transition-colors duration-200 shadow-md tracking-wide">

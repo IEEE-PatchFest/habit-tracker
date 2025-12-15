@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Dashboard from './pages/Dashboard.jsx'
 import AddHabit from './pages/AddHabit.jsx'
+import Analytics from './pages/Analytics.jsx'
 import Layout from './components/layout/Layout.jsx'
 
 const router = createBrowserRouter([
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
         path: 'addHabit',
         element: <AddHabit/>
       },
+        {
+          path: 'analytics',
+          element: <Analytics/>
+        },
     ]
   },
 ])

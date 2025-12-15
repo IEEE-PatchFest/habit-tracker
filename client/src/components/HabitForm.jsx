@@ -4,7 +4,7 @@ function HabitForm() {
     const [name, setName] = useState('');
     const handleSubmit = (e) => {
         e.preventDefault();
-        // TODO
+        
     }
 
   return (

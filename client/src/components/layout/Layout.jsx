@@ -25,25 +25,22 @@ function Layout({markHabitComplete}) {
   const todayStr = today.toISOString().split("T")[0];
 
   habits.forEach(habit => {
-    if (!habit.lastCompleted) return; // never done, no streak yet
+    if (!habit.lastCompleted) return;
 
     const lastDate = new Date(habit.lastCompleted);
 
-    // Daily habit
     if (habit.freq.mode === "daily") {
       const diffDays = Math.floor((today - lastDate) / (1000 * 60 * 60 * 24));
-      if (diffDays > 1) habit.currentStreak = 0; // missed at least 1 day
+      if (diffDays > 1) habit.currentStreak = 0;
     }
 
-    // Weekly habit (once a week)
     else if (habit.freq.mode === "weekly") {
       const diffDays = Math.floor((today - lastDate) / (1000 * 60 * 60 * 24));
-      if (diffDays > 7) habit.currentStreak = 0; // missed a week
+      if (diffDays > 7) habit.currentStreak = 0;
     }
 
-    // Custom habit (e.g., 2 days/week)
     else if (habit.freq.mode === "custom") {
-      const scheduledDays = habit.freq.days; // array of weekday numbers [0-6]
+      const scheduledDays = habit.freq.days;
       let tempDate = new Date(lastDate);
 
       while (tempDate < today) {
@@ -53,7 +50,7 @@ function Layout({markHabitComplete}) {
 
         if (scheduledDays.includes(day) && !habit.progress.includes(tempStr)) {
           habit.currentStreak = 0;
-          break; // missed a scheduled day
+          break;
         }
       }
     }
