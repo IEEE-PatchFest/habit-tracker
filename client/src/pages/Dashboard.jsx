@@ -1,23 +1,46 @@
-import React from 'react'
-import Header from '../components/layout/Header'
-import HabitList from '../components/HabitList'
-import Calendar from '../components/Calendar'
-import { useOutletContext } from 'react-router-dom'
+import { useState } from "react";
+import HabitCard from "../components/HabitCard";
+import EditHabitModal from "../components/EditHabitModal";
 
-function Dashboard() {
-  const {habits, setHabits} = useOutletContext();
+function Dashboard({ habits, setHabits }) {
+  const [editingHabit, setEditingHabit] = useState(null);
+
+  function handleEdit(habit) {
+    setEditingHabit(habit);
+  }
+
+  function handleSave(updatedHabit) {
+    // Update habit locally (instant UI update)
+    setHabits((prev) =>
+      prev.map((h) => (h._id === updatedHabit._id ? updatedHabit : h))
+    );
+
+    setEditingHabit(null);
+  }
+
   return (
-    <>
-      <Header username="Aditya" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 p-4 sm:p-6 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] min-h-0">
-        <div className="overflow-y-auto custom-scrollbar">
-          <HabitList habits={habits} setHabits = {setHabits}/>
-        </div>
-        <div className="overflow-y-auto">
-          <Calendar habits={habits}/>
-        </div>
+    <div>
+      <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
+
+      <div className="grid gap-4">
+        {habits.map((habit) => (
+          <HabitCard
+            key={habit._id}
+            habit={habit}
+            onEdit={handleEdit}
+          />
+        ))}
       </div>
-    </>
+
+      {editingHabit && (
+        <EditHabitModal
+          habit={editingHabit}
+          onClose={() => setEditingHabit(null)}
+          onSave={handleSave}
+        />
+      )}
+    </div>
   );
 }
-export default Dashboard
+
+export default Dashboard;
